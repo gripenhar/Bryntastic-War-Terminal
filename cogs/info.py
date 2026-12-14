@@ -20,6 +20,7 @@ from find_planets import (
     get_regions_by_name, get_defense_rating,
 )
 from parse_dss import get_dss_info
+from parse_votes import parse_dss_votes
 from parse_assignment import parse_mo
 from horse import horse_predict
 from effcalc import calc_region_eff_from_name
@@ -37,18 +38,12 @@ class Info(commands.Cog):
     @commands.command(name='dss_vote')
     @commands.dynamic_cooldown(custom_cooldown, commands.BucketType.user)
     async def dss_voting_command(self, ctx):
-        api = api_data()
-        if api is None:
-            return await send_error_msg(ctx)
-        secret = ctx.channel.id in [LOUNGE_CHANNEL, LAB_CHANNEL]
-        try:
-            dss_dll = convert_time(api.get('spaceStations')[0]['currentElectionEndWarTime'], api)
-            dss_txt = format_dss_votes(secret)
-            ddl_txt = f"DSS moves: <t:{dss_dll}:R>\n"
-            await ctx.reply(ddl_txt + dss_txt)
-        except Exception as e:
-            print(e)
-            await ctx.reply("DSS data offline.")
+        vote_ends, votes = parse_dss_votes()
+        txt = "## DSS Voting Statistics\n"
+        header = votes[0].keys()
+        rows =  [x.values() for x in votes]
+        txt += f"```{tabulate(rows, header)}```"
+        await ctx.reply(txt)
 
     @dss_voting_command.error
     async def dss_voting_error(self, ctx, error):
@@ -151,7 +146,9 @@ class Info(commands.Cog):
             _, _, weighted_eff = calc_region_eff_from_name(api, warinfo, planet, name)
             regen_per_hour = static.get('regen', 0) * 3600
             rate = weighted_eff * opt_pop - regen_per_hour
-            if rate > 0:
+            if static['maxhealth'] == static['health']:
+                eta = "**STALEMATE**"
+            elif rate > 0:
                 eta = required / rate
             elif rate < 0:
                 eta = (static['maxhealth'] - static['health']) / rate
