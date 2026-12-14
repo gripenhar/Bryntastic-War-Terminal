@@ -178,7 +178,7 @@ class Events(commands.Cog):
         await cooldown_error_handler()(ctx, error)
 
     @commands.command(name='event_start')
-    @commands.has_any_role("Galactic War Leader", "Galactic War Advisor", "Turbo Nerd")
+    @commands.has_any_role("Strategic Leader", "Advisor", "Moderator")
     async def event_start(self, ctx, to: str):
         start_time = time.time()
         with open(os.path.join(EVENTS_DIR, 'start.txt'), 'w') as f:
@@ -196,7 +196,7 @@ class Events(commands.Cog):
         return await ctx.reply("Event initiated.")
 
     @commands.command(name='event_end')
-    @commands.has_any_role("Galactic War Leader", "Galactic War Advisor", "Turbo Nerd")
+    @commands.has_any_role("Strategic Leader", "Advisor", "Moderator")
     async def event_end(self, ctx):
         archive = os.path.join(EVENTS_DIR, f"archived_event_{datetime.datetime.now()}.json")
         archive_to = os.path.join(EVENTS_DIR, f"archived_event_to_{datetime.datetime.now()}.json")

@@ -70,17 +70,15 @@ class Info(commands.Cog):
     # ====================
 
     @commands.command(name='progress')
-    @commands.has_any_role("Galactic War Leader", "Galactic War Advisor", "Turbo Nerd")
+    @commands.has_any_role("Strategic Leader", "Advisor", "Moderator")
     async def progress_command(self, ctx):
         mo_data = MO_data()
-        print(mo_data)
         orders = parse_mo(mo_data)
         mo_tracker_path = os.path.join(EVENTS_DIR, 'mo_tracker.json')
         if os.path.isfile(mo_tracker_path):
             with open(mo_tracker_path, 'r') as f:
                 deltas = json.load(f)
         for order in orders:
-            print(order)
             if os.path.isfile(mo_tracker_path):
                 for task in order['tasks']:
                     if task['location_type'] == 'Planet' and task['type'] == 'Liberation':
@@ -109,6 +107,9 @@ class Info(commands.Cog):
         if stats is None:
             return await ctx.reply("Unable to find planet.")
         static, names, name = stats
+        
+        print(static)
+        
         idx = static['id']
         # Avery ARG Special
         arg = False
@@ -228,7 +229,7 @@ class Info(commands.Cog):
             traceback.print_exc()
 
     @commands.command(name='get_region')
-    @commands.has_any_role("Galactic War Leader", "Galactic War Advisor", "Turbo Nerd")
+    @commands.has_any_role("Strategic Leader", "Advisor", "Moderator")
     async def getregion_command(self, ctx, *, name: str):
         data = await fetch_war_data()
         if data is None:
@@ -291,7 +292,7 @@ class Info(commands.Cog):
         await cooldown_error_handler("Look up.")(ctx, error)
 
     @commands.command(name='ddl')
-    @commands.has_any_role("Galactic War Leader", "Galactic War Advisor", "Turbo Nerd")
+    @commands.has_any_role("Strategic Leader", "Advisor", "Moderator")
     async def ddl(self, ctx):
         api = api_data()
         mo_data = MO_data()

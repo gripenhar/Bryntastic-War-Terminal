@@ -17,7 +17,7 @@ class Calculations(commands.Cog):
         self.bot = bot
 
     @commands.command(name='effcalc')
-    @commands.has_any_role("Galactic War Leader", "Galactic War Advisor", "Turbo Nerd")
+    @commands.has_any_role("Strategic Leader", "Advisor", "Moderator")
     async def effcalc_command(self, ctx, *, name: str):
         data = await fetch_war_data()
         if data is None:

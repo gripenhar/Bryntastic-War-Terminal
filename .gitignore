@@ -19,3 +19,5 @@ mission_templates/*
 kills.txt
 output.csv
 region_eta.py
+*.pyc
+hdc_css/*

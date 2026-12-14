@@ -20,7 +20,7 @@ class Admin(commands.Cog):
         self.bot = bot
 
     @commands.command(name="config")
-    @commands.has_any_role("Galactic War Leader", "Galactic War Advisor", "Turbo Nerd")
+    @commands.has_any_role("Strategic Leader", "Advisor", "Moderator")
     async def config_command(self, ctx):
         await ctx.reply("Current configuration:\n" + str(botconfig) +
                         "\nType the name and value (e.g., COOLDOWN 600)")
@@ -57,14 +57,14 @@ class Admin(commands.Cog):
             sys.exit()
 
     @commands.command(name='set_acecon')
-    @commands.has_any_role("Galactic War Leader", "Galactic War Advisor", "Turbo Nerd")
+    @commands.has_any_role("Strategic Leader", "Advisor", "Moderator")
     async def acecon_command(self, ctx, ACECON: str):
         with open('ACECON.txt', 'w') as f:
             f.write(ACECON)
         await ctx.reply(f"ACECON set to: {int(ACECON)}")
 
     @commands.command(name='set_advisory')
-    @commands.has_any_role("Galactic War Leader", "Galactic War Advisor", "Turbo Nerd")
+    @commands.has_any_role("Strategic Leader", "Advisor", "Moderator")
     async def advisory_command(self, ctx):
         await ctx.reply("Your next message will be set as the current Advisory Summary.\n-# Send !cancel to cancel.")
 
@@ -109,7 +109,7 @@ class Admin(commands.Cog):
             await ctx.reply("Action cancelled, advisory has not been updated.", mention_author=False)
 
     @commands.command(name='send')
-    @commands.has_any_role("Galactic War Leader", "Galactic War Advisor", "Turbo Nerd")
+    @commands.has_any_role("Strategic Leader", "Advisor", "Moderator")
     async def send_msg(self, ctx):
         await ctx.reply("Paste the channel (starting with #) you want the message to send to.")
 
@@ -184,7 +184,7 @@ class Admin(commands.Cog):
             await ctx.reply("Action cancelled.", mention_author=False)
 
     @commands.command(name='dispatch')
-    @commands.has_any_role("Galactic War Leader", "Galactic War Advisor", "Turbo Nerd")
+    @commands.has_any_role("Strategic Leader", "Advisor", "Moderator")
     async def gen_dispatch(self, ctx, title: str, body: str):
         if not ctx.message.attachments:
             content = format_html(title, body)
