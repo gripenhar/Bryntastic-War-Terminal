@@ -40,6 +40,7 @@ class Info(commands.Cog):
     async def dss_voting_command(self, ctx):
         vote_ends, votes = parse_dss_votes()
         txt = "## DSS Voting Statistics\n"
+        txt += f"> Voting Period ends: <t:{vote_ends}:R>\n"
         header = votes[0].keys()
         rows =  [x.values() for x in votes]
         txt += f"```{tabulate(rows, header)}```"

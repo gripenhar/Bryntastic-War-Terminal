@@ -64,11 +64,10 @@ def format_option(option):
 def parse_dss_votes():
     try:
         data = get_space_station_data()
-        # print(json.dumps(data, indent=4))
         election_data = data.get("currentElection")
         vote_ends = int(datetime.fromisoformat(election_data.get("ends")).timestamp())
         options = election_data.get("options")
-        votes = [format_option(i) for i in options]
+        votes = list(map(format_option, options))
         return vote_ends, votes
 
     except requests.exceptions.RequestException as e:
