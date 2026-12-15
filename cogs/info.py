@@ -11,8 +11,8 @@ from config import LOUNGE_CHANNEL, LAB_CHANNEL, EVENTS_DIR
 from helpers import is_authorized, send_error_msg, custom_cooldown, acecon_format, botconfig
 from utils import (
     fetch_war_data, api_data, dss_donation_data, MO_data,
-    format_environmental_data, format_region_data, format_dss_votes,
-    format_mo_progress, convert_time, format_gambitcalc,
+    format_environmental_data, format_region_data,
+    format_mo_progress, convert_time,
     cooldown_error_handler,
 )
 from find_planets import (
@@ -35,26 +35,30 @@ class Info(commands.Cog):
     # DSS Commands
     # ====================
 
-    @commands.command(name='dss_vote')
-    @commands.dynamic_cooldown(custom_cooldown, commands.BucketType.user)
-    async def dss_voting_command(self, ctx):
-        vote_ends, votes = parse_dss_votes()
-        txt = "## DSS Voting Statistics\n"
-        txt += f"> Voting Period ends: <t:{vote_ends}:R>\n"
-        header = votes[0].keys()
-        rows =  [x.values() for x in votes]
-        txt += f"```{tabulate(rows, header)}```"
-        await ctx.reply(txt)
+    # @commands.command(name='dss_vote')
+    # @commands.dynamic_cooldown(custom_cooldown, commands.BucketType.user)
+    # async def dss_voting_command(self, ctx):
+    #     vote_ends, votes = parse_dss_votes()
+    #     txt = "## DSS Voting Statistics\n"
+    #     txt += f"> Voting Period ends: <t:{vote_ends}:R>\n"
+    #     header = votes[0].keys()
+    #     rows =  [x.values() for x in votes]
+    #     txt += f"```{tabulate(rows, header)}```"
+    #     await ctx.reply(txt)
 
-    @dss_voting_command.error
-    async def dss_voting_error(self, ctx, error):
-        await cooldown_error_handler("Look up.")(ctx, error)
+    # @dss_voting_command.error
+    # async def dss_voting_error(self, ctx, error):
+    #     await cooldown_error_handler("Look up.")(ctx, error)
 
     @commands.command(name='dss')
     @commands.dynamic_cooldown(custom_cooldown, commands.BucketType.user)
     async def dss_command(self, ctx):
         dss_json = dss_donation_data()
+        _, votes = parse_dss_votes()
         text, _ = await get_dss_info(dss_json)
+        header = votes[0].keys()
+        rows =  [x.values() for x in votes]
+        text += f"\n### Voting Statistics\n```{tabulate(rows, header)}```"
         await ctx.reply(text)
 
     @dss_command.error

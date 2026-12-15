@@ -80,14 +80,6 @@ def MO_data():
     headers = {'Accept-Language': 'en-US,en;q=0.9'}
     response = requests.get(MO_link, headers=headers)
     return response.json()
-def DSS_voting_data(): # "What a great way to solve this issue, Joe. Well done. :3" - THD
-    
-    cookies = {
-        'abuse_interstitial': 'redivivus-nixon-uncomplicated.ngrok-free.dev',
-    }
-
-    response = requests.get('https://redivivus-nixon-uncomplicated.ngrok-free.dev/election/', cookies=cookies)
-    return response.json()
 
 
 def format_environmental_data(env_list):
@@ -134,19 +126,6 @@ def format_region_data(regions, name):
         result += region_txt
     return result
 
-def format_dss_votes(secret = False):
-    dss_data = DSS_voting_data()
-    data = sorted(dss_data['Options'], key = lambda d: d['Percentage'], reverse=True)
-    tab = []
-    for planet in data:
-        if secret:
-            tab.append([planet['Name'], str(planet['Votes']), str(planet['Percentage'])+'%'])
-        else:
-            tab.append([planet['Name'],str(planet['Percentage'])+'%'])
-    headers = ['Planet', 'Votes', 'Percentage'] if secret else ['Planet', 'Percentage']
-    txt = tabulate(tab, numalign='left', headers=headers)
-    total = 'Total Votes: '+str(dss_data['Total Votes'])+'\n' if secret else ''
-    return f"{total}```{txt}```"
 
 def convert_time(t, api):
     wartime = api.get('time')

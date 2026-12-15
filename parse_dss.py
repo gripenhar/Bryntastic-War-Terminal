@@ -49,7 +49,7 @@ async def get_dss_info(dss_json):
                 donation_text += f"### {name}\n - Progress: {progress}%\n - Activated: <t:{eta}:R>\n"
             else: 
                 eta = 'N/A'
-                donation_text += f"### {name}\n - Progress: {progress}%\n\n -PROGRESS HALTED-\n"
+                donation_text += f"### {name}\n - Progress: {progress}%\n -PROGRESS HALTED-\n"
     else:
         donation_text = f'### -{active_effect} ACTIVE-\n> Expires <t:{expires}:R>'
     text = f"## DSS: Above {planet}\n> Moves: <t:{vote_ddl}:R>\n" + donation_text

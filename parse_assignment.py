@@ -49,6 +49,7 @@ def parse_mo(mo_data):
                             value = ITEM_NAMES[str(value)]['name']
                         except:
                             value = f'item {value}'
+
                 task_dict[valuetype] = value
                 
             if task_dict['location_type'] == 'Planet' and task_dict['type'] == 'Liberation':
@@ -76,18 +77,21 @@ def init_mo_tracker():
     for order in orders:
         task_progress = [{'progress': task['progress'], 'goal': task['goal'], 'delta': 0} for task in order['tasks']]
         progresses.append(task_progress)
+    print(progresses)
     with open(os.path.join(EVENTS_DIR, 'mo_tracker.json'), 'w') as f:
+        print("json opened")
         json.dump(progresses, f)
 
 def update_mo_tracker():
     mo_data = MO_data()
+    print(mo_data)
+    tracker_path = os.path.join(EVENTS_DIR, 'mo_tracker.json')
     if len(mo_data) == 0:
-        tracker_path = os.path.join(EVENTS_DIR, 'mo_tracker.json')
         if not os.path.isfile(tracker_path):
             return
         os.rename(tracker_path, os.path.join(EVENTS_DIR, f'mo_{time.time()}.json'))
         return
-    tracker_path = os.path.join(EVENTS_DIR, 'mo_tracker.json')
+    
     if not os.path.isfile(tracker_path):
         init_mo_tracker()
         return
